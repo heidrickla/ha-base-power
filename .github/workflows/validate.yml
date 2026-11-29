@@ -15,13 +15,26 @@ on:
 # so no token scope is needed at all.
 permissions: {}
 
-# A push that supersedes an in-flight run makes that run's answer irrelevant -- and
-# worse, a stale red can arrive AFTER a newer green and be believed. Cancelling frees
-# the runner and leaves the newest answer as the only one. Keyed on ref so main and
-# each PR stay independent.
+# GitHub: a newer push, PR update or manual run cancels this workflow's
+# in-flight run on the same ref. Forge: every run keeps its own group and is
+# never cancelled; Forge Queue waits on each sha's result and reads a cancel
+# as red.
 concurrency:
-  group: validate-${{ github.ref }}
-  cancel-in-progress: true
+  group: >-
+    ${{ github.workflow }}-${{
+    github.server_url == 'https://github.com' &&
+    github.ref_type != 'tag' &&
+    (github.event_name == 'push' ||
+    github.event_name == 'pull_request' ||
+    github.event_name == 'workflow_dispatch') &&
+    format('ref:{0}', github.ref) ||
+    format('run:{0}', github.run_id) }}
+  cancel-in-progress: >-
+    ${{ github.server_url == 'https://github.com' &&
+    github.ref_type != 'tag' &&
+    (github.event_name == 'push' ||
+    github.event_name == 'pull_request' ||
+    github.event_name == 'workflow_dispatch') }}
 
 # The forge runs these jobs too, HACS validation excepted; its runner has no
 # ubuntu-26.04 label.

@@ -11,9 +11,26 @@ on:
 
 permissions: {}
 
+# GitHub: a newer push, PR update or manual run cancels this workflow's
+# in-flight run on the same ref. Forge: every run keeps its own group and is
+# never cancelled; Forge Queue waits on each sha's result and reads a cancel
+# as red.
 concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: true
+  group: >-
+    ${{ github.workflow }}-${{
+    github.server_url == 'https://github.com' &&
+    github.ref_type != 'tag' &&
+    (github.event_name == 'push' ||
+    github.event_name == 'pull_request' ||
+    github.event_name == 'workflow_dispatch') &&
+    format('ref:{0}', github.ref) ||
+    format('run:{0}', github.run_id) }}
+  cancel-in-progress: >-
+    ${{ github.server_url == 'https://github.com' &&
+    github.ref_type != 'tag' &&
+    (github.event_name == 'push' ||
+    github.event_name == 'pull_request' ||
+    github.event_name == 'workflow_dispatch') }}
 
 # The forge runs these jobs too. Its runner has no ubuntu-26.04 label, its
 # setup-python toolcache is shared with other repositories (so installs go
