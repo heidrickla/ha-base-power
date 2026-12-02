@@ -9,7 +9,8 @@ on:
     branches:
       - main
 
-permissions: {}
+permissions:
+  contents: read
 
 # GitHub: a newer push, PR update or manual run cancels this workflow's
 # in-flight run on the same ref. Forge: every run keeps its own group and is
