@@ -14,7 +14,7 @@ It signs in to Base's cloud with the emailed code Base already uses, so there is
 | Connect | Press the button, enter the email address on your Base account, then the six-digit code Base sends. [![Open your Home Assistant instance and start setting up Base Power.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=base_power) |
 | Check | A Base Power device appears under Settings, Devices & services, and Power to home shows the house's draw in kW within the first poll, 30 seconds by default. |
 
-Documentation: this README, [docs/API.md](docs/API.md), [CHANGELOG.md](CHANGELOG.md) and [docs/contributing.md](docs/contributing.md). Licence: MIT, in [LICENSE](LICENSE).
+Documentation: this README, [docs/API.md](docs/API.md), [CHANGELOG.md](CHANGELOG.md) and [docs/development.md](docs/development.md). Licence: MIT, in [LICENSE](LICENSE).
 
 ## Requirements
 
@@ -201,7 +201,7 @@ Delete the config entry from Settings > Devices & services. That removes the dev
 
 ## Development
 
-Contributions: see [docs/contributing.md](docs/contributing.md).
+Development and contributions: see [docs/development.md](docs/development.md).
 
 | Check | Command |
 |---|---|

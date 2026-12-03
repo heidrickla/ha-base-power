@@ -1,4 +1,4 @@
-# Contributing
+# Development
 
 Issues and pull requests are welcome on GitHub.
 
