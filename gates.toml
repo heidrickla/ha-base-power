@@ -1,0 +1,34 @@
+# The gates a change to this repository lands under: `ship land` runs each gate whose paths match a staged or
+# branch-changed file, and every gate without paths. They are the Tests workflow's commands (.github/workflows/tests.yml).
+# GATE_PURE_PY names a Python environment with pytest, pytest-asyncio and ruff and no Home Assistant; GATE_HA_PY names
+# Python 3.14 with pytest-homeassistant-custom-component 0.13.365, mypy and ruff.
+
+# Whitespace errors in what the branch adds over the forge.
+[[gate]]
+name = "diff"
+command = ["git", "diff", "--check", "gitea/main...HEAD"]
+
+[[gate]]
+name = "ruff"
+command = ["bash", "-c", "${GATE_PURE_PY:-$HOME/venvs/ha-base-power-pure/bin/python} -m ruff check . && ${GATE_PURE_PY:-$HOME/venvs/ha-base-power-pure/bin/python} -m ruff format --check ."]
+paths = ["custom_components/**", "tests/**", "tools/**", "brand/**", "conftest.py", "pyproject.toml", "gates.toml"]
+
+[[gate]]
+name = "pure"
+command = ["bash", "-c", "${GATE_PURE_PY:-$HOME/venvs/ha-base-power-pure/bin/python} -m pytest tests -q -p no:cacheprovider"]
+paths = ["custom_components/**", "tests/**", "conftest.py", "pyproject.toml", "gates.toml"]
+
+[[gate]]
+name = "validate"
+command = ["bash", "-c", "${GATE_PURE_PY:-$HOME/venvs/ha-base-power-pure/bin/python} tools/validate_local.py"]
+paths = ["custom_components/**", "tools/validate_local.py", "hacs.json", "pyproject.toml", "gates.toml"]
+
+[[gate]]
+name = "pytest"
+command = ["bash", "-c", "${GATE_HA_PY:-$HOME/venvs/ha-base-power/bin/python} -m pytest tests -q -p no:cacheprovider --cov=custom_components/base_power --cov-fail-under=95"]
+paths = ["custom_components/**", "tests/**", "conftest.py", "pyproject.toml", "gates.toml"]
+
+[[gate]]
+name = "mypy"
+command = ["bash", "-c", "${GATE_HA_PY:-$HOME/venvs/ha-base-power/bin/python} -m mypy --config-file mypy-full.ini custom_components/base_power"]
+paths = ["custom_components/**", "mypy-full.ini", "pyproject.toml", "gates.toml"]
