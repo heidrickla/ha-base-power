@@ -2,6 +2,13 @@
 
 Everything a user of this integration would notice, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the version numbers are the ones in `manifest.json`.
 
+## [0.3.1] - 2026-12-03
+
+### Changed
+
+- The README opens with a quick start and requirements, adds a development table, and links the development guide in `docs/development.md`.
+- The setup screenshot is retaken.
+
 ## [0.3.0] - 2026-10-30
 
 ### Changed
