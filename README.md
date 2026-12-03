@@ -1,12 +1,26 @@
 # ha-base-power
 
-A Home Assistant integration for Base Power home batteries: power flow, stored energy, backup time, grid outage alerts, the last bills, and hourly energy and cost for the Energy dashboard. It signs in to Base's cloud with the emailed code Base already uses, so there is no password to store and nothing to copy out of a browser.
-
-## Screenshots
+A Home Assistant integration for Base Power home batteries: power flow, stored energy, backup time, grid outage alerts, the last bills, and hourly energy and cost for the Energy dashboard.
 
 ![The Sign in to Base Power setup screen asking for an email address](docs/images/setup.png)
 
-Setup asks for the email address on the Base account, and Base sends a six-digit code.
+It signs in to Base's cloud with the emailed code Base already uses, so there is no password to store and nothing to copy out of a browser. Setup asks for the email address on the Base account, and Base sends a six-digit code.
+
+## Quick start
+
+| Step | What to do |
+|---|---|
+| Install | Press the button, add the repository in HACS, then Download, and restart Home Assistant. [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=heidrickla&repository=ha-base-power&category=integration) |
+| Connect | Press the button, enter the email address on your Base account, then the six-digit code Base sends. [![Open your Home Assistant instance and start setting up Base Power.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=base_power) |
+| Check | A Base Power device appears under Settings, Devices & services, and Power to home shows the house's draw in kW within the first poll, 30 seconds by default. |
+
+Documentation: this README, [docs/API.md](docs/API.md), [CHANGELOG.md](CHANGELOG.md) and [docs/contributing.md](docs/contributing.md). Licence: MIT, in [LICENSE](LICENSE).
+
+## Requirements
+
+- Home Assistant 2026.3 or later.
+- A Base Power battery installation and the Base account that owns it.
+- Internet access from Home Assistant to Base's cloud; there is no local interface.
 
 ## Installation
 
@@ -116,13 +130,7 @@ A repair notice appears after 30 minutes without telemetry. That is longer than 
 
 One option, under Configure: poll interval in seconds. Default 30, minimum 15, maximum 3600. Changing it reloads the entry.
 
-## Use cases
-
-- Know the power is out before you notice. Grid outage is a `problem` binary sensor, so an automation can notify on it directly. An unavailable entity cannot be notified on, which is why this exists as its own sensor.
-- Watch the battery drain during an outage. Estimated backup time and State of charge both populate once off grid.
-- See charge and discharge on one graph, because Power from storage is signed.
-- Alert on a battery fault. Battery state distinguishes an overcurrent trip from an ordinary outage.
-- Track the house's energy and its cost in the Energy dashboard, hour by hour.
+## Examples
 
 Check your entity ids before copying the examples below. The prefix is your device name, not the domain, and it differs between accounts.
 
@@ -190,6 +198,18 @@ Diagnostics are available from the entry menu. They contain no credential, no Wi
 ## Removing it
 
 Delete the config entry from Settings > Devices & services. That removes the device, its entities and the stored credential. Nothing is changed at Base: the Home Assistant session is one of several on the account and ending it does not affect the app. To revoke access at Base's end, sign out of all sessions from your Base account.
+
+## Development
+
+Contributions: see [docs/contributing.md](docs/contributing.md).
+
+| Check | Command |
+|---|---|
+| Parsing layer, with no Home Assistant installed | `python -m pytest tests -q` |
+| Home Assistant layer, Python 3.14 with `pytest-homeassistant-custom-component` 0.13.365 | `python -m pytest tests -q --cov=custom_components/base_power --cov-fail-under=95` |
+| Types | `python -m mypy --config-file mypy-full.ini custom_components/base_power` |
+| Lint and format | `python -m ruff check .` and `python -m ruff format --check .` |
+| Offline Home Assistant and HACS rules | `python tools/validate_local.py` |
 
 ## How it was built
 
