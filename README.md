@@ -2,7 +2,9 @@
 
 Monitor a Base Power home battery in Home Assistant with power flow, stored energy, backup estimates, outage alerts, bills and hourly Energy dashboard statistics.
 
-![Base Power setup screen asking for the account email address](docs/images/setup.png)
+![Base Power device page with power flow, battery state, backup time and stored energy](docs/images/device.png)
+
+The Home Assistant device page shows example readings.
 
 ## Install
 
@@ -26,6 +28,8 @@ Enter the address on your Base account, then enter the six-digit code Base email
 If Base offers a different sign-in method, select Sign in another way in the setup flow and follow the [sign-in instructions](docs/guide.md#installation). Accounts that use Google, Apple or two-factor authentication can use that flow.
 
 Open the device in Settings > Devices & services and check Power to home. The integration polls every 30 seconds by default. Change the interval under Configure, from 15 seconds to one hour.
+
+![Base Power setup screen asking for the account email address](docs/images/setup.png)
 
 ## What you get
 
